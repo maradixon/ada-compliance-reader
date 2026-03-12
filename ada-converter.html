@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADA Compliance Converter</title>
+    <link rel="stylesheet" href="ada-converter.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <span class="uc-wordmark-sub">ADA Compliance Converter</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="tool-container">
+            <h2>ADA Compliance Converter</h2>
+            <p class="hint">Upload a PDF to extract its content and export as an ADA/WCAG-compliant HTML document or structured PDF with proper headings, semantic markup, and accessibility annotations.</p>
+
+            <!-- Upload Zone -->
+            <div id="uploadZone" class="upload-zone">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <polyline points="9 15 12 12 15 15"/>
+                    </svg>
+                </div>
+                <p class="upload-title">Drop a PDF here</p>
+                <p class="hint">or</p>
+                <button class="btn-primary" id="browseBtn">Browse Files</button>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+                <p class="upload-note">PDF files only — processed entirely in your browser, nothing is uploaded</p>
+            </div>
+
+            <!-- Processing Panel -->
+            <div id="processingPanel" class="processing-panel hidden">
+                <div class="processing-inner">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <p id="processingStatus" class="processing-status">Loading PDF...</p>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div id="resultsPanel" class="results-panel hidden">
+
+                <!-- File info bar -->
+                <div class="file-info-bar">
+                    <span class="file-name" id="fileName">document.pdf</span>
+                    <button class="btn-secondary btn-sm" id="newFileBtn">← New File</button>
+                </div>
+
+                <!-- Stats grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="pageCount">—</span>
+                        <span class="stat-label">Pages</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="headingCount">—</span>
+                        <span class="stat-label">Headings</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="paragraphCount">—</span>
+                        <span class="stat-label">Paragraphs</span>
+                    </div>
+                    <div class="stat-card" id="imageStatCard">
+                        <span class="stat-value" id="imageCount">—</span>
+                        <span class="stat-label">Images</span>
+                    </div>
+                </div>
+
+                <!-- Two-column layout: preview + checklist -->
+                <div class="results-columns">
+
+                    <!-- Structure Preview -->
+                    <div class="preview-col">
+                        <div class="section-header">
+                            <h3>Document Structure</h3>
+                            <span class="section-hint">Detected from font sizes &amp; layout</span>
+                        </div>
+                        <div class="structure-preview" id="structurePreview">
+                            <!-- Blocks injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- ADA Checklist -->
+                    <div class="checklist-col">
+                        <div class="section-header">
+                            <h3>ADA Checklist</h3>
+                            <div class="score-badge" id="scoreBadge">—</div>
+                        </div>
+                        <div class="ada-checklist" id="adaChecklist">
+                            <!-- Items injected by JS -->
+                        </div>
+
+                        <div class="manual-note">
+                            <p><strong>Still requires manual review:</strong></p>
+                            <ul>
+                                <li>Add descriptive alt text to all images</li>
+                                <li>Verify heading hierarchy is logical</li>
+                                <li>Check color contrast ratios</li>
+                                <li>Validate with <a href="https://wave.webaim.org" target="_blank" rel="noopener noreferrer">WAVE</a> or axe DevTools</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Download Actions -->
+                <div class="download-actions">
+                    <button class="btn-primary" id="downloadHtmlBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Accessible HTML
+                    </button>
+                    <button class="btn-secondary" id="downloadPdfBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Structured PDF
+                    </button>
+                    <button class="btn-secondary" id="previewHtmlBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Preview HTML
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- pdfmake (lazy-loaded on PDF download) -->
+    <script src="ada-converter.js"></script>
+</body>
+</html>
